@@ -2,8 +2,6 @@
 
 This project asks a simple question about a simulated chemical plant: **given the plant's 52 sensor and control readings, can a machine learning model tell whether the plant is running normally or has developed one of three specific faults, and how quickly can it tell after a fault begins?**
 
----
-
 ## Repository contents
 
 | Path | What it is |
