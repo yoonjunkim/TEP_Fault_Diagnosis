@@ -2,7 +2,22 @@
 
 This project asks a simple question about a simulated chemical plant: **given the plant's 52 sensor and control readings, can a machine learning model tell whether the plant is running normally or has developed one of three specific faults, and how quickly can it tell after a fault begins?**
 
-This README walks through what was done in the notebook (`tep_fault_diagnosis_reorganised.ipynb`) and why, so you know what to expect before reading the code.
+---
+
+## Repository contents
+
+| Path | What it is |
+|---|---|
+| `Main Notebook.ipynb` | The full analysis, to be read top to bottom |
+| `Project Report.md` | Final report of this project |
+
+## How to run
+
+The notebook runs in Google Colab or locally. On first run it clones the dataset automatically. Requirements: `numpy`, `pandas`, `matplotlib`, `scikit-learn`, `torch`. The full notebook, including the six-seed experiment, takes a few minutes on a CPU.
+
+## Data source
+
+Downs, J. J., & Vogel, E. F. (1993). A plant-wide industrial process control problem. *Computers & Chemical Engineering*, 17(3), 245–255. Simulation data from the Braatz group database, mirrored at <https://github.com/believe563/tennessee-eastman-profBraatz-database>.
 
 ---
 
@@ -70,20 +85,3 @@ The main takeaways:
 - Detection delay depends on the "three correct predictions in a row" rule and, for the temporal models, on the window stride of 5.
 - We have not tested whether *temporal* information is what helps the CNN and GRU; that would need a non-temporal baseline built on the same windows.
 
----
-
-## Repository contents
-
-| Path | What it is |
-|---|---|
-| `tep_fault_diagnosis_reorganised.ipynb` | The full analysis, to be read top to bottom |
-| `figures/` | Figures produced by the notebook |
-| `results/` | CSV tables produced by the notebook (sample-level metrics, window-level metrics, detection delay, seed sensitivity) |
-
-## How to run
-
-The notebook runs in Google Colab or locally. On first run it clones the dataset automatically. Requirements: `numpy`, `pandas`, `matplotlib`, `scikit-learn`, `torch`. The full notebook, including the six-seed experiment, takes a few minutes on a CPU.
-
-## Data source
-
-Downs, J. J., & Vogel, E. F. (1993). A plant-wide industrial process control problem. *Computers & Chemical Engineering*, 17(3), 245–255. Simulation data from the Braatz group database, mirrored at <https://github.com/believe563/tennessee-eastman-profBraatz-database>.
