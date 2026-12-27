@@ -17,6 +17,9 @@ The notebook runs in Google Colab or locally. On first run it clones the dataset
 
 Downs, J. J., & Vogel, E. F. (1993). A plant-wide industrial process control problem. *Computers & Chemical Engineering*, 17(3), 245–255. Simulation data from the Braatz group database, mirrored at <https://github.com/believe563/tennessee-eastman-profBraatz-database>.
 
+
+
+
 ## The data in one paragraph
 
 The [Tennessee Eastman Process (TEP)](https://github.com/believe563/tennessee-eastman-profBraatz-database) is a standard benchmark for fault detection research. Every 3 minutes the simulation records 52 variables: 41 measured variables (`xmeas_1`–`xmeas_41`) and 11 manipulated variables (`xmv_1`–`xmv_11`). The full benchmark has 21 faults; this project uses **four classes only: Normal, Fault 1, Fault 2 and Fault 4**. Each class has one *training* sequence and one *test* sequence. In the test sequences, a fault starts at sample 160 (the first 160 samples are normal), which lets us measure how quickly a model reacts to a fault that begins mid-run.
