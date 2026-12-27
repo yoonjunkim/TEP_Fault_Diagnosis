@@ -141,10 +141,12 @@ Random Forest importance identifies xmv\_10 as by far the most important variabl
 Fault 1 and Fault 2 each have two variables with very large SMD, and the next largest values are much smaller (xmeas\_4 at −2.72 for Fault 1 and xmeas\_22 at +3.33 for Fault 2). The two Fault 1 variables have nearly identical SMD, which suggests they carry largely redundant information; the same holds for the two Fault 2 variables. Fault 4 is characterised by a single variable: after xmv\_10, no variable has an absolute SMD above 0.41. This single-variable signature is consistent with xmv\_10 receiving the largest share of Random Forest importance.
 
 &#91;Insert Figure 1: figures/training\_timeseries.png — the candidate variables across the four training sequences.\]
+<img width="1784" height="2107" alt="training_timeseries" src="https://github.com/user-attachments/assets/d3c5ee38-c34d-45ba-9e85-9dd055faa87d" />
 
 **Figure 1.** Candidate variables across the training sequences. Some signatures appear as a sudden level shift, while others develop gradually.
 
 &#91;Insert Figure 2: figures/rf\_feature\_importance.png — Random Forest importance of the top 15 variables.\]
+<img width="1035" height="735" alt="rf_feature_importance" src="https://github.com/user-attachments/assets/a8139dce-ce20-436e-ba92-1a2846b3143c" />
 
 **Figure 2.** Top 15 variables by Random Forest importance.
 
@@ -181,6 +183,7 @@ Three patterns stand out.
 - **Errors on fault samples occur right after the onset.** For the CNN, the errors on Fault 1 are samples 160–164 and on Fault 2 are samples 160–179, in each case an unbroken run starting at the onset. The GRU’s errors on Fault 4 are samples 160–184. For Fault 2, all four models make all of their errors within the first 100 samples after the onset (samples 160–259) and none afterwards.
 
 &#91;Insert Figure 3: figures/confusion\_matrices\_sample\_level.png — confusion matrices of the four models.\]
+<img width="2600" height="645" alt="confusion_matrices_sample_level" src="https://github.com/user-attachments/assets/172319d0-960d-4a9d-b549-70a8edba6a67" />
 
 **Figure 3.** Sample-level confusion matrices on the test sequences.
 
@@ -202,6 +205,7 @@ At the window level on the 732 test windows, the CNN reaches 99.45% accuracy and
 The delays differ markedly between faults. Fault 4 is detected immediately by three of the four models, whereas Fault 2 has the longest delay for the CNN, Logistic Regression and Random Forest, and the GRU’s longest delay occurs for Fault 4 (25 samples, i.e. 75 minutes). Delays of the CNN and GRU are multiples of 5 because the window stride is 5, whereas the baselines can resolve single samples.
 
 &#91;Insert Figure 4: figures/onset\_predictions.png — predictions of all four models around the fault onset.\]
+<img width="1784" height="1485" alt="onset_predictions" src="https://github.com/user-attachments/assets/cbceb7dc-7a96-4297-9c42-1d758adc6f8b" />
 
 **Figure 4.** Predictions of the four models around the fault onset (samples 130–260) for each fault sequence.
 
